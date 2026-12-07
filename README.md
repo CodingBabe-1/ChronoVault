@@ -295,7 +295,6 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ## 🙏 Acknowledgments
 
-- Originally based on [TTL-Legacy/TTL-Legacy](https://github.com/TTL-Legacy/TTL-Legacy) — preserving all original commits and contributor history
 - [Stellar Development Foundation](https://stellar.org) for Soroban
 - The WebAuthn/Passkey standards community
 - Everyone building toward self-sovereign financial tools
