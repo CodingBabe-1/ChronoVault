@@ -1,4 +1,4 @@
-# git-cliff configuration for TTL-Legacy
+# git-cliff configuration for ChronoVault
 # https://git-cliff.org/docs/configuration
 #
 # Used by the release CI workflow to auto-generate CHANGELOG.md from
@@ -25,7 +25,7 @@ body = """
 ### {{ group | striptags | trim | upper_first }}
 {% for commit in commits %}
 - {% if commit.scope %}**{{ commit.scope }}**: {% endif %}\
-  {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/OxDev-max/TTL-Legacy/commit/{{ commit.id }}))\
+  {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/CodingBabe-1/ChronoVault/commit/{{ commit.id }}))\
 {% endfor %}
 {% endfor %}\n
 """

@@ -1,8 +1,8 @@
-# TTL-Legacy Deployment Guide
+# ChronoVault Deployment Guide
 
 ## Overview
 
-This guide covers deploying TTL-Legacy to Stellar mainnet with security best practices, configuration, and rollback procedures.
+This guide covers deploying ChronoVault to Stellar mainnet with security best practices, configuration, and rollback procedures.
 
 ## Prerequisites
 

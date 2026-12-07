@@ -1,4 +1,4 @@
-# TTL-Legacy Justfile
+# ChronoVault Justfile
 # Run `just` or `just --list` to see all available targets.
 # Install just: https://just.systems/man/en/packages.html
 
@@ -10,7 +10,7 @@ default:
 
 # Build both Soroban contracts for wasm32 release
 build:
-    @echo "Building TTL-Legacy contracts..."
+    @echo "Building ChronoVault contracts..."
     cargo build --target wasm32-unknown-unknown --release --manifest-path contracts/ttl_vault/Cargo.toml
     cargo build --target wasm32-unknown-unknown --release --manifest-path contracts/zk_verifier/Cargo.toml
     @echo "Build complete."
@@ -19,7 +19,7 @@ build:
 
 # Run the full ttl_vault test suite
 test:
-    @echo "Running TTL-Legacy tests..."
+    @echo "Running ChronoVault tests..."
     cargo test --manifest-path contracts/ttl_vault/Cargo.toml
     @echo "All tests passed."
 

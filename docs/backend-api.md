@@ -1,6 +1,6 @@
-# TTL-Legacy Backend API Reference
+# ChronoVault Backend API Reference
 
-This document provides a comprehensive reference for the TTL-Legacy backend server endpoints. The backend is a Rust-based Axum web service that manages reminder preferences, notifications, and system health checks for vault owners.
+This document provides a comprehensive reference for the ChronoVault backend server endpoints. The backend is a Rust-based Axum web service that manages reminder preferences, notifications, and system health checks for vault owners.
 
 ---
 
@@ -531,8 +531,8 @@ readinessProbe:
 
 For issues or questions:
 
-- **GitHub Issues**: https://github.com/TTL-Legacy/TTL-Legacy/issues
-- **Documentation**: https://github.com/TTL-Legacy/TTL-Legacy/blob/main/docs/
+- **GitHub Issues**: https://github.com/CodingBabe-1/ChronoVault/issues
+- **Documentation**: https://github.com/CodingBabe-1/ChronoVault/blob/main/docs/
 
 ---
 

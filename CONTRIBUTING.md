@@ -1,4 +1,4 @@
-# Contributing to TTL-Legacy
+# Contributing to ChronoVault
 
 We welcome contributions! Please follow these guidelines to help us maintain project quality.
 
@@ -459,7 +459,7 @@ For more details, see [contracts/ttl_vault/fuzz/README.md](contracts/ttl_vault/f
 
 ## Conventional Commits
 
-TTL-Legacy enforces the [Conventional Commits](https://www.conventionalcommits.org/) specification.
+ChronoVault enforces the [Conventional Commits](https://www.conventionalcommits.org/) specification.
 All **PR titles** and **squash-merge commit messages** must follow this format:
 
 ```

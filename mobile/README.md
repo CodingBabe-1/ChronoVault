@@ -2,7 +2,7 @@
 
 ## Overview
 
-TTL-Legacy mobile apps (iOS + Android) provide a native interface for managing vaults, checking in, and receiving expiry reminders. Both apps share the same REST API contract and feature set.
+ChronoVault mobile apps (iOS + Android) provide a native interface for managing vaults, checking in, and receiving expiry reminders. Both apps share the same REST API contract and feature set.
 
 ## Structure
 

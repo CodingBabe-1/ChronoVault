@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Playwright E2E configuration for TTL-Legacy dashboard vault management.
+ * Playwright E2E configuration for ChronoVault dashboard vault management.
  *
  * See https://playwright.dev/docs/test-configuration for all options.
  */

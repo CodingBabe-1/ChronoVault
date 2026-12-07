@@ -1,16 +1,16 @@
-# TTL-Legacy — Micro-Endowment Check-In Vault on Stellar
+# ChronoVault — Time-Locked Inheritance Vault on Stellar
 
-[![CI](https://github.com/OxDev-max/TTL-Legacy/actions/workflows/ci.yml/badge.svg)](https://github.com/OxDev-max/TTL-Legacy/actions/workflows/ci.yml)
-[![Coverage](https://codecov.io/gh/OxDev-max/TTL-Legacy/branch/main/graph/badge.svg)](https://codecov.io/gh/OxDev-max/TTL-Legacy)
-[![OpenAPI Valid](https://github.com/OxDev-max/TTL-Legacy/actions/workflows/ci.yml/badge.svg?label=OpenAPI)](docs/openapi.yaml)
+[![CI](https://github.com/CodingBabe-1/ChronoVault/actions/workflows/ci.yml/badge.svg)](https://github.com/CodingBabe-1/ChronoVault/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/CodingBabe-1/ChronoVault/branch/main/graph/badge.svg)](https://codecov.io/gh/CodingBabe-1/ChronoVault)
+[![OpenAPI Valid](https://github.com/CodingBabe-1/ChronoVault/actions/workflows/ci.yml/badge.svg?label=OpenAPI)](docs/openapi.yaml)
 
 A decentralized "Dead Man's Switch" built on Stellar/Soroban smart contracts.
 
-TTL-Legacy is a time-capsule vault where funds (XLM or tokenized assets) are released to a beneficiary only if the owner fails to "check in" via a Passkey-powered interface. It leverages Soroban's State Archival and TTL (Time to Live) features to automate asset inheritance — no seed phrase complexity required.
+ChronoVault is a time-capsule vault where funds (XLM or tokenized assets) are released to a beneficiary only if the owner fails to "check in" via a Passkey-powered interface. It leverages Soroban's State Archival and TTL (Time to Live) features to automate asset inheritance — no seed phrase complexity required.
 
-## 🎯 What is TTL-Legacy?
+## 🎯 What is ChronoVault?
 
-TTL-Legacy turns Stellar's native state archival mechanics into a programmable inheritance trigger. Vault owners:
+ChronoVault turns Stellar's native state archival mechanics into a programmable inheritance trigger. Vault owners:
 
 - Deposit funds into a personal vault contract
 - Periodically "check in" to extend the contract's TTL and prove liveness
@@ -20,7 +20,7 @@ TTL-Legacy turns Stellar's native state archival mechanics into a programmable i
 
 If the owner stops checking in, the contract's TTL expires and the vault automatically releases funds to the beneficiary.
 
-This Soroban implementation makes TTL-Legacy:
+This Soroban implementation makes ChronoVault:
 
 ✅ Trustless (no executor, lawyer, or coordinator needed)  
 ✅ Transparent (all vault state and transfers are on-chain)  
@@ -295,6 +295,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ## 🙏 Acknowledgments
 
+- Originally based on [TTL-Legacy/TTL-Legacy](https://github.com/TTL-Legacy/TTL-Legacy) — preserving all original commits and contributor history
 - [Stellar Development Foundation](https://stellar.org) for Soroban
 - The WebAuthn/Passkey standards community
 - Everyone building toward self-sovereign financial tools

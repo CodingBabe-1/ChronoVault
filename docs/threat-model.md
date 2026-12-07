@@ -1,4 +1,4 @@
-# TTL-Legacy Threat Model
+# ChronoVault Threat Model
 
 **Version:** 1.0  
 **Date:** 2026-08-28  
@@ -9,9 +9,9 @@
 
 ## 1. Executive Summary
 
-This document presents a formal threat model for the TTL-Legacy system — a decentralised digital-inheritance vault built on Stellar/Soroban smart contracts. The model was produced using the **STRIDE** methodology (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) and is intended to guide security engineering decisions, audit scope, and incident-response planning.
+This document presents a formal threat model for the ChronoVault system — a decentralised digital-inheritance vault built on Stellar/Soroban smart contracts. The model was produced using the **STRIDE** methodology (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) and is intended to guide security engineering decisions, audit scope, and incident-response planning.
 
-**Scope:** All components of the TTL-Legacy system as described in §2, and the data flows between them.
+**Scope:** All components of the ChronoVault system as described in §2, and the data flows between them.
 
 **Methodology:** STRIDE threat elicitation per component and per data-flow boundary, supported by two attack trees for the highest-risk scenarios. Residual risk is rated High / Medium / Low based on likelihood × impact after existing mitigations.
 

@@ -1,6 +1,6 @@
 # Frontend Development Guide
 
-This guide covers everything you need to know about developing the TTL-Legacy frontend dashboard.
+This guide covers everything you need to know about developing the ChronoVault frontend dashboard.
 
 ## Table of Contents
 
@@ -74,7 +74,7 @@ VITE_ENABLE_RECOVERY_CODES=true
 VITE_ENABLE_2FA=true
 
 # Application Settings
-VITE_APP_NAME=TTL-Legacy
+VITE_APP_NAME=ChronoVault
 VITE_APP_VERSION=1.0.0
 VITE_DEBUG_MODE=false
 EOF
@@ -92,7 +92,7 @@ EOF
 | `VITE_ENABLE_PASSKEY` | Enable passkey authentication | `true` |
 | `VITE_ENABLE_RECOVERY_CODES` | Enable recovery codes | `true` |
 | `VITE_ENABLE_2FA` | Enable two-factor authentication | `true` |
-| `VITE_APP_NAME` | Application name | `TTL-Legacy` |
+| `VITE_APP_NAME` | Application name | `ChronoVault` |
 | `VITE_APP_VERSION` | Application version | `1.0.0` |
 | `VITE_DEBUG_MODE` | Enable debug logging | `false` |
 

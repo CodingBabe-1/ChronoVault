@@ -1,13 +1,13 @@
 openapi: 3.1.0
 info:
-  title: TTL-Legacy Backend API
+  title: ChronoVault Backend API
   description: >
-    Backend API for TTL-Legacy, a decentralized "Dead Man's Switch" built on Stellar/Soroban.
+    Backend API for ChronoVault (built on TTL-Legacy), a decentralized "Dead Man's Switch" built on Stellar/Soroban.
     This API provides endpoints for vault management, reminder preferences, notifications, and administrative operations.
   version: 1.0.0
   contact:
-    name: TTL-Legacy Team
-    url: https://github.com/TTL-Legacy/TTL-Legacy
+    name: ChronoVault Maintainers
+    url: https://github.com/CodingBabe-1/ChronoVault
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT

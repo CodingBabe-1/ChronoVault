@@ -1,4 +1,4 @@
-# CODEOWNERS — TTL-Legacy
+# CODEOWNERS — ChronoVault
 #
 # GitHub automatically requests a review from the listed owners whenever a
 # pull request modifies a matching file or directory.
@@ -14,7 +14,7 @@
 # Default: repository owner reviews everything not covered by a more
 # specific rule below.
 # -------------------------------------------------------------------------
-*  @OxDev-max
+*  @CodingBabe-1
 
 # -------------------------------------------------------------------------
 # Backend — security-critical modules
@@ -23,10 +23,10 @@
 # consensus.rs Multi-party consensus for high-value operations
 # db.rs       Database access layer (SQL queries, connection pooling)
 # -------------------------------------------------------------------------
-backend/src/auth.rs       @OxDev-max
-backend/src/consensus.rs  @OxDev-max
-backend/src/db.rs         @OxDev-max
-backend/src/db/           @OxDev-max
+backend/src/auth.rs       @CodingBabe-1
+backend/src/consensus.rs  @CodingBabe-1
+backend/src/db.rs         @CodingBabe-1
+backend/src/db/           @CodingBabe-1
 
 # -------------------------------------------------------------------------
 # Contract source files
@@ -36,7 +36,7 @@ backend/src/db/           @OxDev-max
 # Fuzz targets and integration tests are included because they define the
 # security boundary of the contract surface.
 # -------------------------------------------------------------------------
-contracts/**/*.rs  @OxDev-max
+contracts/**/*.rs  @CodingBabe-1
 
 # -------------------------------------------------------------------------
 # Release and CI pipeline
@@ -44,13 +44,13 @@ contracts/**/*.rs  @OxDev-max
 # Changes to release automation, the changelog template, and CI workflows
 # can affect every downstream consumer of the project.
 # -------------------------------------------------------------------------
-.github/workflows/release.yml    @OxDev-max
-.github/workflows/ci.yml         @OxDev-max
-cliff.toml                       @OxDev-max
-CHANGELOG.md                     @OxDev-max
+.github/workflows/release.yml    @CodingBabe-1
+.github/workflows/ci.yml         @CodingBabe-1
+cliff.toml                       @CodingBabe-1
+CHANGELOG.md                     @CodingBabe-1
 
 # -------------------------------------------------------------------------
 # Security and governance documents
 # -------------------------------------------------------------------------
-SECURITY.md        @OxDev-max
-CODEOWNERS         @OxDev-max
+SECURITY.md        @CodingBabe-1
+CODEOWNERS         @CodingBabe-1

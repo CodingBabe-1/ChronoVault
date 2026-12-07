@@ -2,7 +2,7 @@ export default {
   // Extend the conventional commits ruleset
   extends: ["@commitlint/config-conventional"],
   rules: {
-    // Allowed commit types for TTL-Legacy
+    // Allowed commit types for ChronoVault
     "type-enum": [
       2,
       "always",

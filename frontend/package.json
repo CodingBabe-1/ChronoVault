@@ -2,7 +2,7 @@
   "name": "ttl-legacy-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "TTL-Legacy dashboard frontend — Passkey-powered vault management UI",
+  "description": "ChronoVault dashboard frontend — Passkey-powered vault management UI",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

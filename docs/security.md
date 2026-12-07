@@ -4,17 +4,17 @@
 
 | Field | Value |
 |---|---|
-| Scope | TTL-Legacy Soroban vault contract and its owner/beneficiary interactions |
+| Scope | ChronoVault Soroban vault contract and its owner/beneficiary interactions |
 | Version | 1.0 |
 | Last reviewed | 2026-08-28 |
 | Status | Pre-audit; external audit pending |
 | Related control document | [Security Audit Checklist](security-audit-checklist.md) |
 
-This document records the security assumptions, protected assets, threat scenarios, controls, and residual risks for the TTL-Legacy vault. It is a design-level threat model, not an assertion that the implementation has passed an independent audit.
+This document records the security assumptions, protected assets, threat scenarios, controls, and residual risks for the ChronoVault vault. It is a design-level threat model, not an assertion that the implementation has passed an independent audit.
 
 ## 1. Scope and Security Objectives
 
-TTL-Legacy holds XLM or supported Stellar assets in time-locked vaults. An owner periodically checks in; if the check-in deadline expires, an eligible beneficiary may trigger release according to the contract rules.
+ChronoVault holds XLM or supported Stellar assets in time-locked vaults. An owner periodically checks in; if the check-in deadline expires, an eligible beneficiary may trigger release according to the contract rules.
 
 The security objectives are to:
 

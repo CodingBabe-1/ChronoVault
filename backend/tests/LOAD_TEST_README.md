@@ -11,7 +11,7 @@ This directory contains k6 load test scripts for evaluating the performance of t
 ### Prerequisites
 
 - [k6](https://k6.io/docs/getting-started/installation/) installed
-- TTL-Legacy backend running (default: `http://localhost:3000`)
+- ChronoVault backend running (default: `http://localhost:3000`)
 
 ### Basic Usage
 
@@ -42,7 +42,7 @@ Baseline performance was measured against a freshly deployed backend with defaul
 
 ### Test Environment
 
-- **Backend**: TTL-Legacy
+- **Backend**: ChronoVault (ttl-legacy-backend)
 - **Database**: SQLite (in-memory)
 - **Hardware**: Standard cloud instance (2 CPU, 4GB RAM)
 - **Date**: 2026-09-26

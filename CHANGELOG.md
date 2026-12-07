@@ -9,25 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
-- **check-in**: Return structured `ContractError::VaultNotFound` instead of panicking with a raw string on non-existent vault ([#1263](https://github.com/OxDev-max/TTL-Legacy/issues/1263))
+- **check-in**: Return structured `ContractError::VaultNotFound` instead of panicking with a raw string on non-existent vault ([#1263](https://github.com/CodingBabe-1/ChronoVault/issues/1263))
 
 ### Features
 
-- **ci**: Add git-cliff changelog automation with `cliff.toml` and `release.yml` workflow ([#1197](https://github.com/OxDev-max/TTL-Legacy/issues/1197))
-- **ci**: Enforce conventional commit format via commitlint on pull request titles ([#1197](https://github.com/OxDev-max/TTL-Legacy/issues/1197))
-- **frontend**: Add React `ErrorBoundary` component with fallback UI and retry button to dashboard ([#1198](https://github.com/OxDev-max/TTL-Legacy/issues/1198))
-- **backend**: Implement request input sanitization middleware — 64 KB body limit, 512-character field limit ([#1199](https://github.com/OxDev-max/TTL-Legacy/issues/1199))
+- **ci**: Add git-cliff changelog automation with `cliff.toml` and `release.yml` workflow ([#1197](https://github.com/CodingBabe-1/ChronoVault/issues/1197))
+- **ci**: Enforce conventional commit format via commitlint on pull request titles ([#1197](https://github.com/CodingBabe-1/ChronoVault/issues/1197))
+- **frontend**: Add React `ErrorBoundary` component with fallback UI and retry button to dashboard ([#1198](https://github.com/CodingBabe-1/ChronoVault/issues/1198))
+- **backend**: Implement request input sanitization middleware — 64 KB body limit, 512-character field limit ([#1199](https://github.com/CodingBabe-1/ChronoVault/issues/1199))
 
 ### Documentation
 
-- **contributing**: Add conventional commit format requirement and examples ([#1197](https://github.com/OxDev-max/TTL-Legacy/issues/1197))
-- **backend-api**: Document request size and field-length limits ([#1199](https://github.com/OxDev-max/TTL-Legacy/issues/1199))
+- **contributing**: Add conventional commit format requirement and examples ([#1197](https://github.com/CodingBabe-1/ChronoVault/issues/1197))
+- **backend-api**: Document request size and field-length limits ([#1199](https://github.com/CodingBabe-1/ChronoVault/issues/1199))
 
 ## [1.0.0] - 2026-06-30
 
 ### Features
 
-- Initial release of TTL-Legacy contract
+- Initial release of TTL-Legacy contract (basis for ChronoVault)
 - XLM vaults with TTL-based automatic release to beneficiary
 - Passkey/WebAuthn authentication for all owner actions — no seed phrases required
 - Beneficiary conditional acceptance with minimum threshold
