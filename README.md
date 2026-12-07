@@ -4,308 +4,110 @@
 [![Coverage](https://codecov.io/gh/CodingBabe-1/ChronoVault/branch/main/graph/badge.svg)](https://codecov.io/gh/CodingBabe-1/ChronoVault)
 [![OpenAPI Valid](https://github.com/CodingBabe-1/ChronoVault/actions/workflows/ci.yml/badge.svg?label=OpenAPI)](docs/openapi.yaml)
 
-A decentralized "Dead Man's Switch" built on Stellar/Soroban smart contracts.
+**ChronoVault** is a decentralized "Dead Man's Switch" and digital asset inheritance platform built on **Stellar/Soroban**. Vault owners deposit XLM or whitelisted Stellar tokens and prove liveness through periodic **Passkey (WebAuthn)** check-ins; if check-ins lapse past the configured interval and grace period, funds become releasable to designated beneficiaries without custodians or seed phrases.
 
-ChronoVault is a time-capsule vault where funds (XLM or tokenized assets) are released to a beneficiary only if the owner fails to "check in" via a Passkey-powered interface. It leverages Soroban's State Archival and TTL (Time to Live) features to automate asset inheritance — no seed phrase complexity required.
+---
 
-## 🎯 What is ChronoVault?
+## Architecture
 
-ChronoVault turns Stellar's native state archival mechanics into a programmable inheritance trigger. Vault owners:
+| Component | Path | Stack | Purpose |
+|---|---|---|---|
+| **Vault Contract** | [`contracts/ttl_vault`](contracts/ttl_vault) | Rust / Soroban | On-chain vault lifecycle, TTL extensions, Passkey/secp256r1 verification, release rules, hibernation, token allowlist |
+| **ZK Verifier** | [`contracts/zk_verifier`](contracts/zk_verifier) | Rust / Soroban | Zero-knowledge verifier stub and integration boundary |
+| **Backend API** | [`backend`](backend) | Rust / Axum / SQLite / PostgreSQL / Redis | Check-in reminders (email, SMS, FCM push), 2FA, WebSocket alerts, OpenTelemetry & Prometheus metrics |
+| **Web Dashboard** | [`frontend`](frontend) | React / TypeScript / Vite | Vault management UI, countdowns, hibernation controls, Playwright E2E suite |
+| **Mobile Apps** | [`mobile`](mobile) | SwiftUI (iOS) & Jetpack Compose (Android) | Native Passkey check-in, push notifications, offline caching, deep links |
+| **Operations & Docs** | [`scripts`](scripts), [`docs`](docs) | Bash / OpenAPI 3.1 / Markdown | Testnet/mainnet deployment, DR backup/restore, auth audits, specifications |
 
-- Deposit funds into a personal vault contract
-- Periodically "check in" to extend the contract's TTL and prove liveness
-- Designate a beneficiary address for automatic release
-- Optionally use a hashed beneficiary commitment with reveal-on-release to reduce pre-release targeting exposure
-- Authenticate exclusively via Passkeys (WebAuthn) — no seed phrases
+---
 
-If the owner stops checking in, the contract's TTL expires and the vault automatically releases funds to the beneficiary.
+## Key Capabilities
 
-This Soroban implementation makes ChronoVault:
+- **Programmable Inheritance & TTL Mechanics:** Uses Stellar's native state archival and Time-To-Live (TTL) lifecycle to enforce check-in deadlines and automated release eligibility.
+- **Passkey Authentication:** WebAuthn (`secp256r1`) signature verification for owner actions (check-ins and withdrawals) without exposing raw seed phrases.
+- **Privacy & Beneficiary Controls:** Optional hashed beneficiary commitment (reveal-on-release), conditional acceptance thresholds, multi-beneficiary conflict resolution, and vesting schedules.
+- **Safety & Governance:** Vault hibernation windows, withdrawal audit trails, batching, 24-hour dispute windows, contract pause controls, and strict workspace Clippy checks.
+- **Multi-Channel Reminders & Observability:** Encrypted email, SMS, and push reminders backed by Redis rate limiting, OpenTelemetry tracing, and Prometheus metrics.
 
-✅ Trustless (no executor, lawyer, or coordinator needed)  
-✅ Transparent (all vault state and transfers are on-chain)  
-✅ Secure (Passkey/WebAuthn authentication, no exposed seed phrases)  
-✅ Automated (TTL expiry triggers transfer without manual intervention)
+---
 
-## 📝 Documentation
-
-The `ranking.rs` and `matching.rs` modules include full rustdoc comments on all public items. Run `cargo doc --no-deps --open` to browse the generated documentation locally.
-
-## 🚀 Features
-
-- **Create a Vault**: Set a beneficiary address and check-in interval
-- **Privacy Layer**: Optional beneficiary hash commitment with reveal-on-release for privacy-sensitive vaults
-- **Check-In**: Extend the contract TTL to reset the countdown
-- **Automatic Release**: Funds transfer to beneficiary when TTL lapses
-- **Beneficiary Conditional Acceptance**: Beneficiary can accept role only if funds exceed threshold
-- **Beneficiary Conflict Resolution**: Automated conflict resolution when multiple beneficiaries claim same vault
-- **Passkey Auth**: WebAuthn-based authentication for all owner actions
-- **Reminder System**: Backend sends encrypted email/SMS check-in reminders
-- **Legacy Dashboard**: Minimalist frontend to manage vault state and history
-- **Native XLM Support**: Built-in support for Stellar Lumens
-- **Token Ready**: Architecture supports custom Stellar tokens (roadmap item)
-- **Withdrawal Audit Trail**: Track all withdrawal attempts (successful and failed) with comprehensive details
-- **Withdrawal Batching**: Batch multiple small withdrawals into single transaction for efficiency
-- **Withdrawal Notifications**: Real-time alerts to vault owners for all withdrawal attempts
-- **Withdrawal Dispute**: Allow disputing unauthorized withdrawals within 24-hour grace period
-
-## 🛠️ Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- Rust (1.70+)
-- Soroban CLI
-- Stellar CLI
-- [just](https://just.systems/man/en/packages.html) (optional but recommended — centralizes all dev commands)
+- **Rust** `1.70+` with `wasm32-unknown-unknown` target, **Stellar CLI** / **Soroban CLI**
+- **Node.js** `18+` (for frontend and commitlint tooling)
+- **Docker** `24+` (for the local compose stack) and [`just`](https://just.systems/man/en/packages.html) (optional task runner)
 
-### Using just
-
-Install `just` once, then run `just --list` to see every available target:
-
-```
-Available recipes:
-    audit               # Run cargo-audit (install with: cargo install cargo-audit)
-    build               # Build both Soroban contracts for wasm32 release
-    ci                  # Run build + test + clippy in one shot (useful before opening a PR)
-    clippy              # Run clippy (warnings treated as errors, matching CI)
-    deploy-mainnet      # Deploy to Stellar mainnet (requires STELLAR_MAINNET_RPC_URL; prompts for confirmation)
-    deploy-mainnet-force# Force-redeploy to mainnet without the existing-contract prompt
-    deploy-testnet      # Deploy to Stellar testnet (prompts if a contract already exists)
-    deploy-testnet-force# Force-redeploy to testnet without confirmation prompt
-    docker-down         # Stop and remove local dev stack containers
-    docker-up           # Start local dev stack (PostgreSQL, backend, Stellar Quickstart)
-    env-setup           # Copy .env.example to .env (skips if .env already exists)
-    fmt                 # Auto-format all code
-    fmt-check           # Check code formatting
-    test                # Run the full ttl_vault test suite
-```
-
-### Build
-
-```bash
-just build
-# or without just:
-./scripts/build.sh
-```
-
-### Test
-
-```bash
-just test
-# or without just:
-./scripts/test.sh
-```
-
-### Local Development Setup (Docker)
-
-For fastest local setup, use Docker Compose:
-
-```bash
-docker-compose up -d
-```
-
-This will start:
-- **PostgreSQL** on `localhost:5432`
-- **Backend** on `localhost:3000`
-- **Stellar Quickstart** on `localhost:8000`
-
-The `docker-compose.override.yml` configures development-specific settings (standalone Stellar, loose auth, mounted volumes).
-
-Database health check ensures the service is ready before the backend starts.
-
-### Setup Environment
-
-Copy the example environment file:
+### 1. Configure Environment & Start Local Stack
 
 ```bash
 cp .env.example .env
+docker-compose up -d
 ```
 
-Configure your environment variables in `.env`:
+This starts **PostgreSQL** (`:5432`), **Redis** (`:6379`), **Backend API** (`:3000`), and **Stellar Quickstart** (`:8000`).
 
-```env
-# Network configuration
-STELLAR_NETWORK=testnet
-STELLAR_RPC_URL=https://soroban-testnet.stellar.org
-
-# Contract addresses (after deployment)
-CONTRACT_TTL_VAULT=<your-contract-id>
-
-# Frontend configuration
-VITE_STELLAR_NETWORK=testnet
-VITE_STELLAR_RPC_URL=https://soroban-testnet.stellar.org
-
-# Backend (reminder service)
-REMINDER_EMAIL_API_KEY=<your-key>
-REMINDER_SMS_API_KEY=<your-key>
-```
-
-Network configurations are defined in `environments.toml`:
-
-- `testnet` — Stellar testnet
-- `mainnet` — Stellar mainnet
-- `futurenet` — Stellar futurenet
-- `standalone` — Local development
-
-### Deploy to Testnet
+### 2. Build, Test & Verify
 
 ```bash
-# Configure your testnet identity first
+# Build Soroban contracts (wasm32 release)
+just build          # or ./scripts/build.sh
+
+# Run contract tests and workspace checks
+just test           # or ./scripts/test.sh
+cargo test          # full workspace test suite
+just ci             # build + test + clippy (-D warnings)
+```
+
+For frontend development, run `npm install && npm run dev` inside `frontend/`. See [docs/frontend-development.md](docs/frontend-development.md) for environment options and Jest/Playwright test commands.
+
+---
+
+## Smart Contract Entrypoints
+
+Core public entrypoints live in [`contracts/ttl_vault/src/lib.rs`](contracts/ttl_vault/src/lib.rs):
+
+- **Lifecycle & Deposits:** `create_vault`, `deposit`, `withdraw`, `get_vault`, `is_expired`
+- **Liveness & Release:** `check_in`, `trigger_release`, `get_release_status`, `update_beneficiary`
+- **Hibernation:** `enter_hibernation`, `exit_hibernation`, `get_hibernation`
+- **Admin & Asset Controls:** `initialize`, `pause`, `unpause`, `whitelist_token`, `remove_token_whitelist`, `upgrade`
+
+---
+
+## Deployment
+
+Network endpoints and settings are defined in [`environments.toml`](environments.toml) (`standalone`, `futurenet`, `testnet`, `mainnet`).
+
+```bash
+# Testnet
 stellar keys generate deployer --network testnet
-
-# Deploy
 ./scripts/deploy_testnet.sh
-```
 
-### Deploy to Mainnet
-
-Required environment variables before running:
-
-| Variable | Description |
-|---|---|
-| `STELLAR_MAINNET_RPC_URL` | Mainnet RPC endpoint (e.g. `https://mainnet.sorobanrpc.com`) |
-| `DEPLOYER_IDENTITY` | Stellar CLI key name to sign the deployment (default: `deployer-mainnet`) |
-
-```bash
-# Configure your mainnet identity first
-stellar keys generate deployer-mainnet --network mainnet
-
-# Set required env var
+# Mainnet (requires STELLAR_MAINNET_RPC_URL; prompts for confirmation)
 export STELLAR_MAINNET_RPC_URL=https://mainnet.sorobanrpc.com
-
-# Deploy (will prompt for confirmation)
+stellar keys generate deployer-mainnet --network mainnet
 ./scripts/deploy_mainnet.sh
 ```
 
-The script will display the target network and identity, then require you to type `mainnet` before proceeding.
+See [docs/deployment-guide.md](docs/deployment-guide.md) and [docs/disaster-recovery-runbook.md](docs/disaster-recovery-runbook.md) for production hardening, rollback, and DR backup/restore workflows.
 
-## 📖 Documentation
+---
 
-- [Architecture Overview](docs/architecture.md)
-- [TTL & State Archival Logic](docs/ttl-logic.md)
-- [Vault Hibernation](docs/hibernation.md)
-- [Passkey Integration](docs/passkeys.md)
-- [Beneficiary Conditional Acceptance](docs/beneficiary-conditional-acceptance.md)
-- [Beneficiary Conflict Resolution](docs/beneficiary-conflict-resolution.md)
-- [Withdrawal Features](docs/withdrawal-features.md)
-- [Threat Model & Security](docs/security.md)
-- [Security Policy & Vulnerability Disclosure](SECURITY.md)
-- [Roadmap](docs/roadmap.md)
-- [Vesting Schedules](docs/vesting-schedules.md)
-- [Beneficiary Advanced Features](docs/beneficiary-advanced-features.md)
+## Documentation
 
-## 🎓 Smart Contract API
+| Topic | Reference |
+|---|---|
+| System Architecture & TTL Logic | [Architecture](docs/architecture.md) · [TTL Logic](docs/ttl-logic.md) · [ZK Verifier](docs/zk-verifier.md) |
+| Security & Threat Model | [Threat Model](docs/threat-model.md) · [Security Controls](docs/security.md) · [Security Policy](SECURITY.md) |
+| Backend & API Specs | [OpenAPI 3.1](docs/openapi.yaml) · [Backend API](docs/backend-api.md) · [API Reference](docs/api-reference.md) |
+| Vault & Beneficiary Mechanics | [Passkeys](docs/passkeys.md) · [Hibernation](docs/hibernation.md) · [Vesting](docs/vesting-schedules.md) · [Withdrawals](docs/withdrawal-features.md) |
+| Clients & Operations | [Frontend Guide](docs/frontend-development.md) · [Mobile Architecture](mobile/README.md) · [Monitoring](docs/monitoring-guide.md) |
 
-### Vault Management
+---
 
-```rust
-create_vault(beneficiary: Address, check_in_interval: u64) -> u64
-get_vault(vault_id: u64) -> Vault
-get_deposit_total(vault_id: u64) -> Result<i128, ContractError>
-get_ttl_remaining(vault_id: u64) -> Option<u64>
-```
+## Contributing & License
 
-### Owner Actions
+Contributions are welcome — please review [CONTRIBUTING.md](CONTRIBUTING.md) (including Conventional Commits requirements) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before opening a pull request. Security vulnerabilities should be reported privately per [SECURITY.md](SECURITY.md).
 
-```rust
-check_in(vault_id: u64)
-deposit(vault_id: u64, amount: i128)
-withdraw(vault_id: u64, amount: i128)
-update_beneficiary(vault_id: u64, new_beneficiary: Address)
-```
-
-### Release
-
-```rust
-trigger_release(vault_id: u64)
-is_expired(vault_id: u64) -> bool
-get_release_status(vault_id: u64) -> ReleaseStatus
-```
-
-### Hibernation
-
-```rust
-enter_hibernation(vault_id: u64, caller: Address, duration_seconds: u64)
-exit_hibernation(vault_id: u64, caller: Address)
-get_hibernation(vault_id: u64) -> Option<HibernationEntry>
-```
-
-## 🧪 Testing
-
-Comprehensive test suite covering:
-
-✅ Vault creation and configuration  
-✅ Check-in flow and TTL extension  
-✅ TTL expiry and automatic release  
-✅ Passkey authentication validation  
-✅ Beneficiary payout execution  
-✅ Error handling and edge cases  
-
-Run tests:
-
-```bash
-cargo test
-```
-
-## 🌍 Why This Matters
-
-**The Problem**: Over $140 billion in crypto assets are estimated to be permanently lost due to inaccessible wallets. Traditional inheritance mechanisms don't map to self-custodied digital assets.
-
-**Blockchain Benefits**:
-
-- No trusted executor or legal intermediary required
-- Transparent vault state and release history on-chain
-- Programmable rules enforced by smart contracts
-- Passkey auth removes the seed phrase single point of failure
-
-**Target Users**:
-
-- Long-term crypto holders planning for asset continuity
-- Individuals without access to traditional estate planning
-- Families and communities building generational wealth on-chain
-- Anyone who wants a secure, automated digital legacy plan
-
-## 🗺️ Roadmap
-
-- **v1.0 (Current)**: XLM vaults, TTL-based release, Passkey auth
-- **v1.1**: Custom token support (USDC, EURC, etc.)
-- **v2.0**: Multi-beneficiary splits, conditional release logic
-- **v3.0**: Mobile-friendly frontend, push notification reminders
-- **v4.0**: Fiat on/off-ramps, legal document anchoring via Stellar
-
-See [docs/roadmap.md](docs/roadmap.md) for details.
-
-## 🤝 Contributing
-
-We welcome contributions! Please:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-For a full local dev setup walkthrough and troubleshooting FAQ, see the [Contributing Guide](CONTRIBUTING.md).
-
-See our [Code of Conduct](CODE_OF_CONDUCT.md) and [Contributing Guidelines](CONTRIBUTING.md).
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [Stellar Development Foundation](https://stellar.org) for Soroban
-- The WebAuthn/Passkey standards community
-- Everyone building toward self-sovereign financial tools
-
-## Handsoff notes
-
-<!-- handsoff-issue-1477 -->
-- #1477: Fix: beneficiary claim handler returns a mock transaction hash
-
-<!-- handsoff-issue-1514 -->
-- #1514: Enhancement: add view function returning vault health summary
-
-<!-- handsoff-issue-1515 -->
-- #1515: Fix: ensure all persistent entries extend TTL on read paths
+Licensed under the **MIT License**.
