@@ -44,10 +44,14 @@ contracts/**/*.rs  @CodingBabe-1
 # Changes to release automation, the changelog template, and CI workflows
 # can affect every downstream consumer of the project.
 # -------------------------------------------------------------------------
-.github/workflows/release.yml    @CodingBabe-1
-.github/workflows/ci.yml         @CodingBabe-1
-cliff.toml                       @CodingBabe-1
-CHANGELOG.md                     @CodingBabe-1
+.github/workflows/release.yml           @CodingBabe-1
+.github/workflows/ci.yml                @CodingBabe-1
+.github/workflows/malware-protection.yml @CodingBabe-1
+.github/security/                       @CodingBabe-1
+scripts/malware_scan.py                 @CodingBabe-1
+scripts/test_malware_scan.py            @CodingBabe-1
+cliff.toml                              @CodingBabe-1
+CHANGELOG.md                            @CodingBabe-1
 
 # -------------------------------------------------------------------------
 # Security and governance documents

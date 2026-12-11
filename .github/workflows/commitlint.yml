@@ -36,5 +36,7 @@ jobs:
           npx commitlint --config commitlint.config.js --from HEAD~1 --to HEAD --verbose
 
       - name: Lint PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          echo "${{ github.event.pull_request.title }}" | npx commitlint --config commitlint.config.js
+          printf '%s\n' "$PR_TITLE" | npx commitlint --config commitlint.config.js

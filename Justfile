@@ -57,6 +57,11 @@ auth-audit:
     @echo "Auditing admin-only functions for require_auth coverage..."
     bash scripts/audit_auth.sh
 
+# Run local static malware and supply-chain protection checks
+malware-scan:
+    python3 -m unittest scripts/test_malware_scan.py -v
+    python3 scripts/malware_scan.py --mode full
+
 # ── Deploy ────────────────────────────────────────────────────────────────────
 
 # Deploy to Stellar testnet (prompts if a contract already exists)
